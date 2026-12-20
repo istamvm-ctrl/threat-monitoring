@@ -54,31 +54,41 @@ Python 3.8+, библиотеки: requests, pandas, matplotlib.
 
 Установка зависимостей:
 
+```
 pip install -r requirements.txt
+```
 
 Запуск скрипта:
 
+```
 python monitor.py
+```
 
-С реальными ключами API (не обязательно):
+С реальными ключами API (не обязательно).
 
-Linux/macOS:
+Linux и macOS:
+
+```
 export VT_API_KEY="ваш_ключ"
 export VULNERS_API_KEY="ваш_ключ"
 python monitor.py
+```
 
 Windows PowerShell:
+
+```
 $env:VT_API_KEY="ваш_ключ"
 $env:VULNERS_API_KEY="ваш_ключ"
 python monitor.py
+```
 
-Ключи: VirusTotal - https://www.virustotal.com/gui/my-apikey, Vulners - https://vulners.com/userinfo. В репозиторий ключи не кладём, только через переменные окружения.
+Где взять ключи: VirusTotal - https://www.virustotal.com/gui/my-apikey , Vulners - https://vulners.com/userinfo . В репозиторий ключи не кладём, только через переменные окружения.
 
 ## Что в демо-логах
 
 В data/suricata_eve.json синтетический сценарий атаки:
 
-- 45.155.205.233 атакует веб-сервер 10.0.0.12, эксплуатирует CVE-2021-41773 и CVE-2021-42013
+- 45.155.205.233 атакует веб-сервер 10.0.0.12, эксплуатирует CVE-2021-41773 и CVE-2021-42013 (обход пути в Apache 2.4.49)
 - 10.0.0.12 после компрометации стучится на C2 185.220.101.45 (сигнатуры Trickbot)
 - рабочая станция 10.0.0.5 делает 12 DNS-запросов к cdn-updates.top - это DNS-флуд
 - 10.0.0.20, 8.8.8.8, 140.82.121.4 - обычный трафик, угроз нет
@@ -87,21 +97,23 @@ python monitor.py
 
 ## Структура проекта
 
+```
 threat-monitoring/
-├── monitor.py
-├── requirements.txt
-├── README.md
-├── .gitignore
-├── data/
-│   ├── suricata_eve.json
-│   ├── virustotal_demo.json
-│   └── vulners_demo.json
-└── output/
-    ├── report.json
-    ├── report.csv
-    ├── top_ips.png
-    ├── blocked_ips.txt
-    └── notifications.log
+|-- monitor.py
+|-- requirements.txt
+|-- README.md
+|-- .gitignore
+|-- data/
+|   |-- suricata_eve.json
+|   |-- virustotal_demo.json
+|   -- vulners_demo.json
+-- output/
+    |-- report.json
+    |-- report.csv
+    |-- top_ips.png
+    |-- blocked_ips.txt
+    -- notifications.log
+```
 
 ## Ограничения
 
