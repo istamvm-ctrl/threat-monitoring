@@ -1,0 +1,189 @@
+{
+  "generated_at": "2026-12-20T23:34:43",
+  "sources": {
+    "suricata_log": "data\\suricata_eve.json",
+    "virustotal": "демо data\\virustotal_demo.json",
+    "vulners": "демо data\\vulners_demo.json"
+  },
+  "thresholds": {
+    "cvss": 7.0,
+    "vt_malicious": 3,
+    "dns_queries": 10
+  },
+  "summary": {
+    "events_analyzed": 32,
+    "external_ips": 4,
+    "threats_found": 5,
+    "blocked_ips": [
+      "185.220.101.45",
+      "45.155.205.233"
+    ]
+  },
+  "threats": [
+    {
+      "type": "suspicious_ip",
+      "object": "185.220.101.45",
+      "host": "",
+      "events": 9,
+      "alerts": 6,
+      "vt_malicious": 17,
+      "max_cvss": 0.0,
+      "reasons": [
+        "VirusTotal: 17/94 вредоносных",
+        "Suricata алертов: 6; ET MALWARE Trickbot CnC Beacon; ET TROJAN W32/Trickbot C2 Checkin"
+      ],
+      "action": "имитация блокировки IP + уведомление"
+    },
+    {
+      "type": "suspicious_ip",
+      "object": "45.155.205.233",
+      "host": "",
+      "events": 6,
+      "alerts": 4,
+      "vt_malicious": 8,
+      "max_cvss": 9.8,
+      "reasons": [
+        "VirusTotal: 8/94 вредоносных",
+        "Suricata алертов: 4; ET EXPLOIT Apache HTTP Server Path Traversal Attempt (CVE-2021-41773); ET EXPLOIT Apache HTTP Server Path Traversal Attempt (CVE-2021-42013)",
+        "уязвимости CVSS>=7.0: CVE-2021-41773, CVE-2021-42013"
+      ],
+      "action": "имитация блокировки IP + уведомление"
+    },
+    {
+      "type": "dns_flood",
+      "object": "cdn-updates.top",
+      "host": "10.0.0.5",
+      "events": 12,
+      "alerts": 0,
+      "vt_malicious": 0,
+      "max_cvss": 0.0,
+      "reasons": [
+        "12 DNS запросов к cdn-updates.top с 10.0.0.5 (порог 10)"
+      ],
+      "action": "уведомление аналитика"
+    },
+    {
+      "type": "dangerous_cve",
+      "object": "CVE-2021-41773",
+      "host": "",
+      "events": 0,
+      "alerts": 0,
+      "vt_malicious": 0,
+      "max_cvss": 9.8,
+      "reasons": [
+        "CVSS 9.8 >= 7.0: Apache HTTP Server 2.4.49 path traversal and file disclosure"
+      ],
+      "action": "уведомление: нужно обновить ПО"
+    },
+    {
+      "type": "dangerous_cve",
+      "object": "CVE-2021-42013",
+      "host": "",
+      "events": 0,
+      "alerts": 0,
+      "vt_malicious": 0,
+      "max_cvss": 9.8,
+      "reasons": [
+        "CVSS 9.8 >= 7.0: Apache HTTP Server 2.4.49/2.4.50 path traversal and RCE"
+      ],
+      "action": "уведомление: нужно обновить ПО"
+    }
+  ],
+  "ip_activity": [
+    {
+      "external_ip": "8.8.8.8",
+      "events": 15,
+      "alerts": 0,
+      "dns_queries": 15,
+      "signatures": []
+    },
+    {
+      "external_ip": "185.220.101.45",
+      "events": 9,
+      "alerts": 6,
+      "dns_queries": 0,
+      "signatures": [
+        "ET MALWARE Trickbot CnC Beacon",
+        "ET TROJAN W32/Trickbot C2 Checkin"
+      ]
+    },
+    {
+      "external_ip": "45.155.205.233",
+      "events": 6,
+      "alerts": 4,
+      "dns_queries": 0,
+      "signatures": [
+        "ET EXPLOIT Apache HTTP Server Path Traversal Attempt (CVE-2021-41773)",
+        "ET EXPLOIT Apache HTTP Server Path Traversal Attempt (CVE-2021-42013)",
+        "ET SCAN Suspicious inbound to mySQL port 3306"
+      ]
+    },
+    {
+      "external_ip": "140.82.121.4",
+      "events": 2,
+      "alerts": 0,
+      "dns_queries": 0,
+      "signatures": []
+    }
+  ],
+  "virustotal": [
+    {
+      "ip": "8.8.8.8",
+      "malicious": 0,
+      "suspicious": 0,
+      "total_engines": 94,
+      "country": "US",
+      "source": "demo"
+    },
+    {
+      "ip": "185.220.101.45",
+      "malicious": 17,
+      "suspicious": 3,
+      "total_engines": 94,
+      "country": "DE",
+      "source": "demo"
+    },
+    {
+      "ip": "45.155.205.233",
+      "malicious": 8,
+      "suspicious": 2,
+      "total_engines": 94,
+      "country": "NL",
+      "source": "demo"
+    },
+    {
+      "ip": "140.82.121.4",
+      "malicious": 0,
+      "suspicious": 0,
+      "total_engines": 94,
+      "country": "US",
+      "source": "demo"
+    }
+  ],
+  "vulners": [
+    {
+      "id": "CVE-2021-41773",
+      "cvss": 9.8,
+      "title": "Apache HTTP Server 2.4.49 path traversal and file disclosure",
+      "source": "demo"
+    },
+    {
+      "id": "CVE-2021-42013",
+      "cvss": 9.8,
+      "title": "Apache HTTP Server 2.4.49/2.4.50 path traversal and RCE",
+      "source": "demo"
+    }
+  ],
+  "dns_activity": [
+    {
+      "host": "10.0.0.20",
+      "domain": "github.com",
+      "queries": 3
+    },
+    {
+      "host": "10.0.0.5",
+      "domain": "cdn-updates.top",
+      "queries": 12
+    }
+  ]
+}

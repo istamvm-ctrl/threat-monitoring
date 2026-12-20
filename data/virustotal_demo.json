@@ -1,0 +1,7 @@
+{
+  "_comment": "Демо-данные вместо ответа VirusTotal API v3 (структура совпадает). Значения вымышленные.",
+  "185.220.101.45": {"data": {"attributes": {"country": "DE", "as_owner": "Tor exit node (demo)", "last_analysis_stats": {"malicious": 17, "suspicious": 3, "harmless": 55, "undetected": 19, "timeout": 0}}}},
+  "45.155.205.233": {"data": {"attributes": {"country": "NL", "as_owner": "Scanner host (demo)", "last_analysis_stats": {"malicious": 8, "suspicious": 2, "harmless": 58, "undetected": 26, "timeout": 0}}}},
+  "8.8.8.8": {"data": {"attributes": {"country": "US", "as_owner": "Google LLC", "last_analysis_stats": {"malicious": 0, "suspicious": 0, "harmless": 90, "undetected": 4, "timeout": 0}}}},
+  "140.82.121.4": {"data": {"attributes": {"country": "US", "as_owner": "GitHub, Inc.", "last_analysis_stats": {"malicious": 0, "suspicious": 0, "harmless": 88, "undetected": 6, "timeout": 0}}}}
+}

@@ -1,0 +1,5 @@
+{
+  "_comment": "Демо-данные вместо ответа Vulners API v3 (структура совпадает).",
+  "CVE-2021-41773": {"result": "OK", "data": {"search": [{"_id": "CVE-2021-41773", "_source": {"id": "CVE-2021-41773", "type": "cve", "title": "Apache HTTP Server 2.4.49 path traversal and file disclosure", "cvss": {"score": 9.8}}}]}},
+  "CVE-2021-42013": {"result": "OK", "data": {"search": [{"_id": "CVE-2021-42013", "_source": {"id": "CVE-2021-42013", "type": "cve", "title": "Apache HTTP Server 2.4.49/2.4.50 path traversal and RCE", "cvss": {"score": 9.8}}}]}}
+}

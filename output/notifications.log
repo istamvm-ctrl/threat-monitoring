@@ -1,0 +1,36 @@
+2026-12-20T23:00:49 | Заблокирован (имитация) IP 185.220.101.45
+VirusTotal: 17 из 94 движков считают IP вредоносным; Срабатываний Suricata: 6; ET MALWARE Trickbot CnC Beacon; ET TROJAN W32/Trickbot C2 Checkin
+2026-12-20T23:00:49 | Заблокирован (имитация) IP 45.155.205.233
+VirusTotal: 8 из 94 движков считают IP вредоносным; Срабатываний Suricata: 4; ET EXPLOIT Apache HTTP Server Path Traversal Attempt (CVE-2021-41773); ET EXPLOIT Apache HTTP Server Path Traversal Attempt (CVE-2021-42013); Эксплуатация уязвимостей с CVSS >= 7.0: CVE-2021-41773, CVE-2021-42013
+2026-12-20T23:00:49 | DNS-флуд к домену cdn-updates.top
+12 DNS-запросов к одному домену с хоста 10.0.0.5 (порог 10)
+2026-12-20T23:00:49 | Опасная уязвимость CVE-2021-41773 (CVSS 9.8)
+CVSS 9.8 >= 7.0: Apache HTTP Server 2.4.49 path traversal and file disclosure
+2026-12-20T23:00:49 | Опасная уязвимость CVE-2021-42013 (CVSS 9.8)
+CVSS 9.8 >= 7.0: Apache HTTP Server 2.4.49/2.4.50 path traversal and RCE
+2026-12-20T23:08:30 | [СРЕДНИЙ] suspicious_ip 185.220.101.45 | VirusTotal: 17 из 94 движков считают IP вредоносным; Срабатываний Suricata: 6; ET MALWARE Trickbot CnC Beacon; ET TROJAN W32/Trickbot C2 Checkin
+2026-12-20T23:08:30 | [ВЫСОКИЙ] suspicious_ip 45.155.205.233
+VirusTotal: 8 из 94 движков считают IP вредоносным; Срабатываний Suricata: 4; ET EXPLOIT Apache HTTP Server Path Traversal Attempt (CVE-2021-41773); ET EXPLOIT Apache HTTP Server Path Traversal Attempt (CVE-2021-42013); Эксплуатация уязвимостей с CVSS >= 7.0: CVE-2021-41773, CVE-2021-42013
+2026-12-20T23:08:30 | [НИЗКИЙ] dns_flood cdn-updates.top | 12 DNS-запросов к одному домену с хоста 10.0.0.5 (порог 10)
+2026-12-20T23:08:30 | [НИЗКИЙ] dangerous_cve CVE-2021-41773 | CVSS 9.8 >= 7.0: Apache HTTP Server 2.4.49 path traversal and file disclosure
+2026-12-20T23:08:30 | [НИЗКИЙ] dangerous_cve CVE-2021-42013 | CVSS 9.8 >= 7.0: Apache HTTP Server 2.4.49/2.4.50 path traversal and RCE
+2026-12-20T23:26:45 | Заблокирован (имитация) IP 185.220.101.45
+VirusTotal: 17 из 94 движков считают IP вредоносным; Срабатываний Suricata: 6; ET MALWARE Trickbot CnC Beacon; ET TROJAN W32/Trickbot C2 Checkin
+2026-12-20T23:26:45 | Заблокирован (имитация) IP 45.155.205.233
+VirusTotal: 8 из 94 движков считают IP вредоносным; Срабатываний Suricata: 4; ET EXPLOIT Apache HTTP Server Path Traversal Attempt (CVE-2021-41773); ET EXPLOIT Apache HTTP Server Path Traversal Attempt (CVE-2021-42013); Эксплуатация уязвимостей с CVSS >= 7.0: CVE-2021-41773, CVE-2021-42013
+2026-12-20T23:26:45 | DNS-флуд к домену cdn-updates.top
+12 DNS-запросов к одному домену с хоста 10.0.0.5 (порог 10)
+2026-12-20T23:26:45 | Опасная уязвимость CVE-2021-41773 (CVSS 9.8)
+CVSS 9.8 >= 7.0: Apache HTTP Server 2.4.49 path traversal and file disclosure
+2026-12-20T23:26:45 | Опасная уязвимость CVE-2021-42013 (CVSS 9.8)
+CVSS 9.8 >= 7.0: Apache HTTP Server 2.4.49/2.4.50 path traversal and RCE
+2026-12-20T23:34:43 | Заблокирован IP 185.220.101.45
+VirusTotal: 17/94 вредоносных; Suricata алертов: 6; ET MALWARE Trickbot CnC Beacon; ET TROJAN W32/Trickbot C2 Checkin
+2026-12-20T23:34:43 | Заблокирован IP 45.155.205.233
+VirusTotal: 8/94 вредоносных; Suricata алертов: 4; ET EXPLOIT Apache HTTP Server Path Traversal Attempt (CVE-2021-41773); ET EXPLOIT Apache HTTP Server Path Traversal Attempt (CVE-2021-42013); уязвимости CVSS>=7.0: CVE-2021-41773, CVE-2021-42013
+2026-12-20T23:34:43 | DNS-флуд cdn-updates.top
+12 DNS запросов к cdn-updates.top с 10.0.0.5 (порог 10)
+2026-12-20T23:34:43 | Уязвимость CVE-2021-41773 (CVSS 9.8)
+CVSS 9.8 >= 7.0: Apache HTTP Server 2.4.49 path traversal and file disclosure
+2026-12-20T23:34:43 | Уязвимость CVE-2021-42013 (CVSS 9.8)
+CVSS 9.8 >= 7.0: Apache HTTP Server 2.4.49/2.4.50 path traversal and RCE

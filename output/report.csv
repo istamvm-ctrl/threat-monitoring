@@ -1,0 +1,6 @@
+﻿type,object,host,events,alerts,vt_malicious,max_cvss,action,reasons
+suspicious_ip,185.220.101.45,,9,6,17,0.0,имитация блокировки IP + уведомление,VirusTotal: 17/94 вредоносных; Suricata алертов: 6; ET MALWARE Trickbot CnC Beacon; ET TROJAN W32/Trickbot C2 Checkin
+suspicious_ip,45.155.205.233,,6,4,8,9.8,имитация блокировки IP + уведомление,"VirusTotal: 8/94 вредоносных; Suricata алертов: 4; ET EXPLOIT Apache HTTP Server Path Traversal Attempt (CVE-2021-41773); ET EXPLOIT Apache HTTP Server Path Traversal Attempt (CVE-2021-42013); уязвимости CVSS>=7.0: CVE-2021-41773, CVE-2021-42013"
+dns_flood,cdn-updates.top,10.0.0.5,12,0,0,0.0,уведомление аналитика,12 DNS запросов к cdn-updates.top с 10.0.0.5 (порог 10)
+dangerous_cve,CVE-2021-41773,,0,0,0,9.8,уведомление: нужно обновить ПО,CVSS 9.8 >= 7.0: Apache HTTP Server 2.4.49 path traversal and file disclosure
+dangerous_cve,CVE-2021-42013,,0,0,0,9.8,уведомление: нужно обновить ПО,CVSS 9.8 >= 7.0: Apache HTTP Server 2.4.49/2.4.50 path traversal and RCE
