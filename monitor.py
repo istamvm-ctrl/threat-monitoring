@@ -47,8 +47,13 @@ def load_json(path):
         return {}
 
 
-VT_DEMO = load_json(VT_DEMO_FILE)
-VULNERS_DEMO = load_json(VULNERS_DEMO_FILE)
+VT_DEMO = {}
+VULNERS_DEMO = {}
+try:
+    VT_DEMO = load_json(VT_DEMO_FILE)
+    VULNERS_DEMO = load_json(VULNERS_DEMO_FILE)
+except (OSError, json.JSONDecodeError):
+    pass
 
 
 def load_suricata_events(path):
@@ -67,7 +72,7 @@ def load_suricata_events(path):
         except json.JSONDecodeError:
             print(f"[!] пропущена битая строка {number}")
             continue
-        
+
         alert = raw.get("alert") or {}
         dns = raw.get("dns") or {}
         events.append({
@@ -79,7 +84,7 @@ def load_suricata_events(path):
             "severity": alert.get("severity"),
             "domain": dns.get("rrname") or "",
         })
-    
+
     print(f"[+] Suricata: загружено {len(events)} событий")
     return events
 
@@ -88,7 +93,7 @@ def check_ip_virustotal(ip):
     """проверяем репутацию IP через VirusTotal"""
     payload = None
     source = "demo"
-    
+
     if VT_API_KEY:
         try:
             resp = requests.get(
@@ -101,7 +106,7 @@ def check_ip_virustotal(ip):
                 print(f"[!] VirusTotal код {resp.status_code} для {ip} - использую демо")
         except requests.RequestException as exc:
             print(f"[!] VirusTotal недоступен ({exc})")
-    
+
     if payload is None:
         payload = VT_DEMO.get(ip, {})
 
@@ -110,7 +115,7 @@ def check_ip_virustotal(ip):
     malicious = int(stats.get("malicious", 0))
     suspicious = int(stats.get("suspicious", 0))
     total = malicious + suspicious + int(stats.get("harmless", 0)) + int(stats.get("undetected", 0))
-    
+
     return {
         "ip": ip,
         "malicious": malicious,
@@ -125,7 +130,7 @@ def check_cve_vulners(cve_id):
     """ищем CVSS для CVE через Vulners"""
     payload = None
     source = "demo"
-    
+
     if VULNERS_API_KEY:
         try:
             resp = requests.post(
@@ -139,12 +144,12 @@ def check_cve_vulners(cve_id):
                 print(f"[!] Vulners код {resp.status_code} для {cve_id}")
         except requests.RequestException as exc:
             print(f"[!] Vulners недоступен ({exc})")
-    
+
     if payload is None:
         payload = VULNERS_DEMO.get(cve_id, {})
 
     result = {"id": cve_id, "cvss": 0.0, "title": "", "source": source}
-    
+
     for item in ((payload.get("data") or {}).get("search") or []):
         src = item.get("_source") or item
         cvss = src.get("cvss") or {}
@@ -152,11 +157,11 @@ def check_cve_vulners(cve_id):
             score = float(cvss.get("score", 0) if isinstance(cvss, dict) else cvss)
         except (TypeError, ValueError):
             score = 0.0
-        
+
         if score > result["cvss"]:
             result["cvss"] = round(score, 1)
             result["title"] = src.get("title", "")
-    
+
     return result
 
 
@@ -177,14 +182,18 @@ def pick_external_ip(row):
 
 def analyze_logs(events):
     """анализируем логи: считаем события по IP, DNS, CVE"""
+    cols = ["external_ip", "events", "alerts", "dns_queries", "signatures"]
     frame = pd.DataFrame(events, columns=["timestamp", "event_type", "src_ip", "dest_ip",
                                           "signature", "severity", "domain"])
     if frame.empty:
-        return pd.DataFrame(), {}, []
+        return pd.DataFrame(columns=cols), {}, []
 
     # добавляем колонку с внешним IP
     frame["external_ip"] = frame.apply(pick_external_ip, axis=1)
     external = frame[frame["external_ip"] != ""]
+
+    if external.empty:
+        return pd.DataFrame(columns=cols), {}, []
 
     # группируем по внешнему IP
     stats = external.groupby("external_ip").agg(
@@ -281,7 +290,7 @@ def notify(subject, text):
     """отправляем уведомление"""
     msg = f"{subject}\n{text}"
     print(f"[УВЕДОМЛЕНИЕ] {subject}")
-    
+
     with (OUTPUT_DIR / "notifications.log").open("a", encoding="utf-8") as f:
         f.write(f"{datetime.now().isoformat(timespec='seconds')} | {msg}\n")
 
@@ -299,22 +308,22 @@ def notify(subject, text):
 def respond(threats):
     """реагируем на угрозы"""
     blocked = []
-    
+
     for threat in threats:
         reason_text = "; ".join(threat["reasons"])
-        
+
         if threat["type"] == "suspicious_ip":
             print(f"\n[УГРОЗА] подозрительный IP {threat['object']}: {reason_text}")
             print(f"[РЕАГИРОВАНИЕ] блокируем IP {threat['object']} (имитация)")
             threat["action"] = "имитация блокировки IP + уведомление"
             blocked.append(threat["object"])
             notify(f"Заблокирован IP {threat['object']}", reason_text)
-        
+
         elif threat["type"] == "dns_flood":
             print(f"\n[УГРОЗА] DNS-флуд: {threat['object']}: {reason_text}")
             threat["action"] = "уведомление аналитика"
             notify(f"DNS-флуд {threat['object']}", reason_text)
-        
+
         else:  # dangerous_cve
             print(f"\n[УГРОЗА] уязвимость {threat['object']}: {reason_text}")
             threat["action"] = "уведомление: нужно обновить ПО"
@@ -323,7 +332,7 @@ def respond(threats):
     blocked = sorted(set(blocked))
     if blocked:
         (OUTPUT_DIR / "blocked_ips.txt").write_text("\n".join(blocked) + "\n", encoding="utf-8")
-    
+
     return blocked
 
 
@@ -351,10 +360,10 @@ def save_report(threats, stats, vt_results, cve_results, dns_counts, blocked, ev
         "ip_activity": json.loads(stats.to_json(orient="records")),
         "virustotal": list(vt_results.values()),
         "vulners": list(cve_results.values()),
-        "dns_activity": [{"host": h, "domain": d, "queries": int(c)} 
+        "dns_activity": [{"host": h, "domain": d, "queries": int(c)}
                         for (h, d), c in dns_counts.items()],
     }
-    
+
     (OUTPUT_DIR / "report.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2, default=str), encoding="utf-8")
 
@@ -364,7 +373,7 @@ def save_report(threats, stats, vt_results, cve_results, dns_counts, blocked, ev
     if not table.empty:
         table["reasons"] = table["reasons"].apply(lambda x: "; ".join(x))
     table.to_csv(OUTPUT_DIR / "report.csv", index=False, encoding="utf-8-sig")
-    
+
     print(f"\n[+] отчёт сохранён: {OUTPUT_DIR / 'report.json'} и {OUTPUT_DIR / 'report.csv'}")
 
 
@@ -372,7 +381,7 @@ def plot_top_ips(stats, vt_results):
     """рисуем график топ IP"""
     top = stats.head(TOP_N)
     plt.figure(figsize=(9, 5))
-    
+
     if top.empty:
         plt.text(0.5, 0.5, "нет данных", ha="center", va="center")
         plt.axis("off")
@@ -380,15 +389,15 @@ def plot_top_ips(stats, vt_results):
         colors = ["#d32f2f" if vt_results.get(ip, {}).get("malicious", 0) >= VT_MALICIOUS_THRESHOLD
                   else "#1976d2" for ip in top["external_ip"]]
         bars = plt.bar(top["external_ip"], top["events"], color=colors)
-        
+
         for bar, val in zip(bars, top["events"]):
             plt.text(bar.get_x() + bar.get_width() / 2, val + 0.2, str(int(val)), ha="center")
-        
+
         plt.title(f"Топ-{len(top)} внешних IP (красный = вредоносный по VT)")
         plt.ylabel("событий")
         plt.xticks(rotation=20, ha="right")
         plt.grid(axis="y", linestyle="--", alpha=0.3)
-    
+
     plt.tight_layout()
     path = OUTPUT_DIR / "top_ips.png"
     plt.savefig(path, dpi=150)
@@ -405,16 +414,22 @@ def main():
     # этап 1: сбор данных
     events = load_suricata_events(LOG_FILE)
     stats, dns_counts, cve_ids = analyze_logs(events)
-    vt_results = {ip: check_ip_virustotal(ip) for ip in stats["external_ip"]}
+
+    # проверяем что колонка есть, иначе будет KeyError
+    if "external_ip" in stats.columns and len(stats) > 0:
+        vt_results = {ip: check_ip_virustotal(ip) for ip in stats["external_ip"]}
+    else:
+        vt_results = {}
     cve_results = {cve: check_cve_vulners(cve) for cve in cve_ids}
+
     print(f"[+] VirusTotal проверено IP: {len(vt_results)}, Vulners проверено CVE: {len(cve_results)}")
 
     # этап 2: анализ
     threats = detect_threats(stats, vt_results, dns_counts, cve_results)
-    
+
     # этап 3: реагирование
     blocked = respond(threats)
-    
+
     # этап 4: отчёт и график
     save_report(threats, stats, vt_results, cve_results, dns_counts, blocked, len(events))
     plot_top_ips(stats, vt_results)
